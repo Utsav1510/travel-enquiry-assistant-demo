@@ -1,0 +1,17 @@
+# Used by Vercel to host the web app (browser page + webhook).
+# For local development, use requirements.txt (it also has pytest and the MCP library).
+[project]
+name = "travel-enquiry-assistant"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.40",
+    "google-genai>=1.0",
+    "pydantic>=2.7",
+    "fastapi>=0.110",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+]
+
+[tool.vercel]
+entrypoint = "app.webhook:app"
