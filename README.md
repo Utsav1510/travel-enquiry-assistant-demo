@@ -11,6 +11,8 @@ It can be used four ways, all sharing one core function:
 - a **FastAPI webhook** (`POST /webhook/enquiry`) protected by a bearer token and an HMAC signature
 - an **MCP server** with a `parse_enquiry` tool (for Claude Desktop or any MCP client)
 
+**Live demo (mock mode):** https://travel-enquiry-assistant-demo.vercel.app
+
 **MOCK_MODE is on by default**, so everything (browser page, CLI, webhook, MCP tool and
 tests) runs for free with no API key. For real answers, pick **Anthropic (Claude)** or
 **Google Gemini** as the provider.
@@ -211,6 +213,14 @@ To use it from Claude Desktop, add this to `claude_desktop_config.json`
 ```
 
 Then paste one of the sample emails into Claude and ask it to parse the enquiry.
+
+## Hosting (Vercel)
+
+The live demo runs on Vercel from this repo. `pyproject.toml` tells Vercel where the
+FastAPI app is (`[tool.vercel] entrypoint = "app.webhook:app"`), and every push to
+`main` redeploys. The hosted copy runs with `MOCK_MODE=true` and **no API keys**, so it
+costs nothing; only the 5 sample emails work there. Its webhook secrets are set as
+Vercel environment variables, separate from your local `.env`.
 
 ## Tests
 
