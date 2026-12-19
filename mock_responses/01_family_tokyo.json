@@ -1,0 +1,74 @@
+{
+  "sample_file": "samples/01_family_tokyo.txt",
+  "turns": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "I'll look up the airports for London and Tokyo."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01_1",
+          "name": "lookup_airport",
+          "input": {
+            "city": "London"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01_2",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Tokyo"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 2,
+              "children": 2,
+              "infants": 0
+            },
+            "route": [
+              {
+                "city": "London",
+                "iata_code": "LHR"
+              },
+              {
+                "city": "Tokyo",
+                "iata_code": "HND"
+              },
+              {
+                "city": "London",
+                "iata_code": "LHR"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-08-12",
+              "return_date": "2027-08-26",
+              "flexibility": "+/- 2 days"
+            },
+            "cabin_class": "premium_economy",
+            "budget": {
+              "amount": 6000,
+              "currency": "GBP"
+            },
+            "special_requests": [
+              "Family seated together",
+              "Nut-free meal for the youngest child (nut allergy)"
+            ],
+            "missing_info": []
+          }
+        }
+      ]
+    }
+  ]
+}

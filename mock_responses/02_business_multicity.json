@@ -1,0 +1,119 @@
+{
+  "sample_file": "samples/02_business_multicity.txt",
+  "turns": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "Three cities to look up: Frankfurt, Singapore and Sydney."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_02_1",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Frankfurt"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_02_2",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Singapore"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_02_3",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Sydney"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "The return date and the budget are missing, so I'll flag them."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_02_f1",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "dates",
+            "question": "When would you like to fly home from Sydney to Frankfurt? An approximate date is fine for now."
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_02_f2",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "budget",
+            "question": "Do you have a budget in mind for these flights, and in which currency?"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 1,
+              "children": 0,
+              "infants": 0
+            },
+            "route": [
+              {
+                "city": "Frankfurt",
+                "iata_code": "FRA"
+              },
+              {
+                "city": "Singapore",
+                "iata_code": "SIN"
+              },
+              {
+                "city": "Sydney",
+                "iata_code": "SYD"
+              },
+              {
+                "city": "Frankfurt",
+                "iata_code": "FRA"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-03-03",
+              "return_date": null,
+              "flexibility": "Singapore to Sydney about 3 days after arrival; return date open"
+            },
+            "cabin_class": "business",
+            "budget": null,
+            "special_requests": [
+              "Lounge access",
+              "Aisle seat on every flight"
+            ],
+            "missing_info": [
+              {
+                "field": "dates",
+                "question": "When would you like to fly home from Sydney to Frankfurt? An approximate date is fine for now."
+              },
+              {
+                "field": "budget",
+                "question": "Do you have a budget in mind for these flights, and in which currency?"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

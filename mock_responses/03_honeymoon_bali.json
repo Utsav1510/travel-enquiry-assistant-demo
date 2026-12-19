@@ -1,0 +1,109 @@
+{
+  "sample_file": "samples/03_honeymoon_bali.txt",
+  "turns": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "Looking up Dublin and Bali."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_03_1",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Dublin"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_03_2",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Bali"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "Exact dates and cabin class are missing."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_03_f1",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "dates",
+            "question": "Which exact dates in May would you like to travel out and come back?"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_03_f2",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "cabin_class",
+            "question": "Which cabin would you prefer: economy, premium economy or business?"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 2,
+              "children": 0,
+              "infants": 0
+            },
+            "route": [
+              {
+                "city": "Dublin",
+                "iata_code": "DUB"
+              },
+              {
+                "city": "Denpasar (Bali)",
+                "iata_code": "DPS"
+              },
+              {
+                "city": "Dublin",
+                "iata_code": "DUB"
+              }
+            ],
+            "dates": {
+              "departure_date": null,
+              "return_date": null,
+              "flexibility": "Sometime in May 2027, about two weeks"
+            },
+            "cabin_class": null,
+            "budget": {
+              "amount": 4000,
+              "currency": "EUR"
+            },
+            "special_requests": [
+              "Honeymoon extras if the airline offers them"
+            ],
+            "missing_info": [
+              {
+                "field": "dates",
+                "question": "Which exact dates in May would you like to travel out and come back?"
+              },
+              {
+                "field": "cabin_class",
+                "question": "Which cabin would you prefer: economy, premium economy or business?"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "sample_file": "samples/05_nepal_trek.txt",
+  "turns": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "Looking up Toronto, Kathmandu and Pokhara."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_05_1",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Toronto"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_05_2",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Kathmandu"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_05_3",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Pokhara"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "Pokhara was not found, so I'll flag the route."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_05_f1",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "route",
+            "question": "Pokhara isn't in our airport list. Could you confirm how you'd like to travel from Kathmandu to Pokhara, and on which date?"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 1,
+              "children": 0,
+              "infants": 0
+            },
+            "route": [
+              {
+                "city": "Toronto",
+                "iata_code": "YYZ"
+              },
+              {
+                "city": "Kathmandu",
+                "iata_code": "KTM"
+              },
+              {
+                "city": "Pokhara",
+                "iata_code": null
+              },
+              {
+                "city": "Kathmandu",
+                "iata_code": "KTM"
+              },
+              {
+                "city": "Toronto",
+                "iata_code": "YYZ"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-10-01",
+              "return_date": "2027-10-20",
+              "flexibility": "+/- 1 day"
+            },
+            "cabin_class": "economy",
+            "budget": {
+              "amount": 3500,
+              "currency": "CAD"
+            },
+            "special_requests": [
+              "Vegetarian meal"
+            ],
+            "missing_info": [
+              {
+                "field": "route",
+                "question": "Pokhara isn't in our airport list. Could you confirm how you'd like to travel from Kathmandu to Pokhara, and on which date?"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

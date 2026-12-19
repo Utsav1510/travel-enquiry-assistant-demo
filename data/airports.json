@@ -1,0 +1,167 @@
+[
+  {
+    "city": "London",
+    "iata_code": "LHR",
+    "airport": "London Heathrow"
+  },
+  {
+    "city": "Manchester",
+    "iata_code": "MAN",
+    "airport": "Manchester Airport"
+  },
+  {
+    "city": "Dublin",
+    "iata_code": "DUB",
+    "airport": "Dublin Airport"
+  },
+  {
+    "city": "Paris",
+    "iata_code": "CDG",
+    "airport": "Paris Charles de Gaulle"
+  },
+  {
+    "city": "Rome",
+    "iata_code": "FCO",
+    "airport": "Rome Fiumicino"
+  },
+  {
+    "city": "Amsterdam",
+    "iata_code": "AMS",
+    "airport": "Amsterdam Schiphol"
+  },
+  {
+    "city": "Frankfurt",
+    "iata_code": "FRA",
+    "airport": "Frankfurt Airport"
+  },
+  {
+    "city": "Madrid",
+    "iata_code": "MAD",
+    "airport": "Madrid-Barajas"
+  },
+  {
+    "city": "Barcelona",
+    "iata_code": "BCN",
+    "airport": "Barcelona-El Prat"
+  },
+  {
+    "city": "Geneva",
+    "iata_code": "GVA",
+    "airport": "Geneva Airport"
+  },
+  {
+    "city": "Dubai",
+    "iata_code": "DXB",
+    "airport": "Dubai International"
+  },
+  {
+    "city": "Mumbai",
+    "iata_code": "BOM",
+    "airport": "Chhatrapati Shivaji Maharaj International",
+    "aliases": [
+      "Bombay"
+    ]
+  },
+  {
+    "city": "Delhi",
+    "iata_code": "DEL",
+    "airport": "Indira Gandhi International",
+    "aliases": [
+      "New Delhi"
+    ]
+  },
+  {
+    "city": "Kathmandu",
+    "iata_code": "KTM",
+    "airport": "Tribhuvan International"
+  },
+  {
+    "city": "Bangkok",
+    "iata_code": "BKK",
+    "airport": "Suvarnabhumi Airport"
+  },
+  {
+    "city": "Singapore",
+    "iata_code": "SIN",
+    "airport": "Singapore Changi"
+  },
+  {
+    "city": "Hong Kong",
+    "iata_code": "HKG",
+    "airport": "Hong Kong International"
+  },
+  {
+    "city": "Tokyo",
+    "iata_code": "HND",
+    "airport": "Tokyo Haneda"
+  },
+  {
+    "city": "Denpasar",
+    "iata_code": "DPS",
+    "airport": "Ngurah Rai International",
+    "aliases": [
+      "Bali"
+    ]
+  },
+  {
+    "city": "Sydney",
+    "iata_code": "SYD",
+    "airport": "Sydney Kingsford Smith"
+  },
+  {
+    "city": "Auckland",
+    "iata_code": "AKL",
+    "airport": "Auckland Airport"
+  },
+  {
+    "city": "Cape Town",
+    "iata_code": "CPT",
+    "airport": "Cape Town International"
+  },
+  {
+    "city": "New York",
+    "iata_code": "JFK",
+    "airport": "John F. Kennedy International",
+    "aliases": [
+      "NYC"
+    ]
+  },
+  {
+    "city": "Toronto",
+    "iata_code": "YYZ",
+    "airport": "Toronto Pearson"
+  },
+  {
+    "city": "San Francisco",
+    "iata_code": "SFO",
+    "airport": "San Francisco International"
+  },
+  {
+    "city": "Adelaide",
+    "iata_code": "ADL",
+    "airport": "Adelaide Airport"
+  },
+  {
+    "city": "Melbourne",
+    "iata_code": "MEL",
+    "airport": "Melbourne Airport"
+  },
+  {
+    "city": "Osaka",
+    "iata_code": "KIX",
+    "airport": "Kansai International"
+  },
+  {
+    "city": "Seoul",
+    "iata_code": "ICN",
+    "airport": "Incheon International"
+  },
+  {
+    "city": "Los Angeles",
+    "iata_code": "LAX",
+    "airport": "Los Angeles International",
+    "aliases": [
+      "LA"
+    ]
+  }
+]

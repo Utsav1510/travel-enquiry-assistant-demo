@@ -1,0 +1,104 @@
+{
+  "email_text": "TEST FIXTURE (retry succeeds): Two adults, Paris to Rome, 5 to 9 June 2027, economy, budget EUR 600.",
+  "turns": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_r1_1",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Paris"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_r1_2",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Rome"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 2
+            },
+            "route": [
+              {
+                "city": "Paris",
+                "iata_code": "CDG"
+              },
+              {
+                "city": "Rome",
+                "iata_code": "FCO"
+              },
+              {
+                "city": "Paris",
+                "iata_code": "CDG"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-06-05",
+              "return_date": "2027-06-09",
+              "flexibility": "exact"
+            },
+            "cabin_class": "luxury",
+            "budget": {
+              "amount": 600,
+              "currency": "EUR"
+            },
+            "special_requests": [],
+            "missing_info": []
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 2
+            },
+            "route": [
+              {
+                "city": "Paris",
+                "iata_code": "CDG"
+              },
+              {
+                "city": "Rome",
+                "iata_code": "FCO"
+              },
+              {
+                "city": "Paris",
+                "iata_code": "CDG"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-06-05",
+              "return_date": "2027-06-09",
+              "flexibility": "exact"
+            },
+            "cabin_class": "economy",
+            "budget": {
+              "amount": 600,
+              "currency": "EUR"
+            },
+            "special_requests": [],
+            "missing_info": []
+          }
+        }
+      ]
+    }
+  ]
+}

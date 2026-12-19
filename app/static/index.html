@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Enquiry Assistant</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1d2330; --muted: #5d6676; --line: #e2e5ea;
+    --accent: #2457d6; --accent-soft: #e8eefc; --warn: #a15c00; --warn-soft: #fff4e0;
+    --ok: #1d7a46; --ok-soft: #e5f5ec; --err: #b3261e; --err-soft: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 18px; margin: 0; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  main { display: grid; grid-template-columns: minmax(320px, 2fr) 3fr; gap: 20px; padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 4px; }
+  select, textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); }
+  textarea { min-height: 300px; resize: vertical; font-size: 14px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+  .primary { background: var(--accent); color: #fff; margin-top: 14px; width: 100%; }
+  .primary:disabled { opacity: .6; cursor: wait; }
+  .small { background: var(--accent-soft); color: var(--accent); padding: 4px 10px; font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge.mock { background: var(--ok-soft); color: var(--ok); }
+  .badge.real { background: var(--warn-soft); color: var(--warn); }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .results { display: grid; gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .field { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .field .k { font-size: 12px; color: var(--muted); }
+  .field .v { font-weight: 600; }
+  .field.missing { background: var(--warn-soft); border-color: #f1d3a3; }
+  .route { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .stop { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+  .stop b { color: var(--accent); margin-left: 4px; }
+  .stop.unknown b { color: var(--warn); }
+  .arrow { color: var(--muted); }
+  ul { margin: 0; padding-left: 20px; }
+  .missing-list li { margin-bottom: 4px; }
+  .missing-list .f { font-weight: 700; color: var(--warn); }
+  pre { margin: 0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f3f4f6; padding: 12px; border-radius: 8px; overflow-x: auto; }
+  .reply { background: #fbfbfc; border: 1px solid var(--line); font-family: inherit; font-size: 14px; }
+  .call { display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .call:last-child { border-bottom: 0; }
+  .call .n { color: var(--muted); }
+  .call code { font-size: 13px; }
+  .error { background: var(--err-soft); color: var(--err); border: 1px solid #f3c2be; border-radius: 8px; padding: 12px; }
+  .empty { color: var(--muted); text-align: center; padding: 60px 20px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .row h2 { margin: 0; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Travel Enquiry Assistant</h1>
+    <p>Paste a travel enquiry email. The agent extracts a booking record and drafts a reply asking only for what is missing.</p>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Enquiry</h2>
+    <label for="sample">Load a sample</label>
+    <select id="sample"><option value="">Write your own…</option></select>
+
+    <label for="provider">Provider</label>
+    <select id="provider"></select>
+    <div class="hint" id="provider-hint"></div>
+
+    <label for="email">Email text</label>
+    <textarea id="email" placeholder="Hi, we are two adults hoping to fly from London to Tokyo…"></textarea>
+
+    <button class="primary" id="go">Parse enquiry</button>
+    <div class="hint">Mock mode only knows the 5 samples. Pick Anthropic or Gemini to try your own text.</div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="panel empty">Results appear here.</div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let samples = [];
+
+// Build elements with textContent only, so email text can never inject HTML.
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v; else node.setAttribute(k, v);
+  }
+  for (const child of children) {
+    if (child == null) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+const LABELS = { mock: "Mock (free, saved replies)", anthropic: "Anthropic (Claude API)", gemini: "Gemini API" };
+
+async function loadOptions() {
+  const res = await fetch("/api/options");
+  const data = await res.json();
+  samples = data.samples;
+  for (const s of samples) $("sample").append(el("option", { value: s.name }, s.name.replace(/_/g, " ")));
+  for (const p of data.providers) {
+    const opt = el("option", { value: p.name }, LABELS[p.name] + (p.available ? "" : " (no API key in .env)"));
+    if (!p.available) opt.disabled = true;
+    $("provider").append(opt);
+  }
+  $("provider").value = data.default_provider;
+  updateHint();
+}
+
+function updateHint() {
+  $("provider-hint").textContent = $("provider").value === "mock"
+    ? "No API calls. Replays saved responses for the sample emails."
+    : "Real API call. This uses your API key and may cost a little.";
+}
+
+$("provider").addEventListener("change", updateHint);
+$("sample").addEventListener("change", () => {
+  const s = samples.find((x) => x.name === $("sample").value);
+  $("email").value = s ? s.text : "";
+});
+
+$("go").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) { showError("Paste an email or load a sample first."); return; }
+  $("go").disabled = true; $("go").textContent = "Parsing…";
+  try {
+    const res = await fetch("/api/parse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email_text: email, provider: $("provider").value }),
+    });
+    const data = await res.json();
+    if (!res.ok) showError(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+    else showResult(data);
+  } catch (err) {
+    showError("Could not reach the server: " + err);
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Parse enquiry";
+  }
+});
+
+function showError(message) {
+  $("results").replaceChildren(el("div", { class: "panel" }, el("div", { class: "error" }, message)));
+}
+
+function field(label, value, isMissing) {
+  return el("div", { class: "field" + (isMissing ? " missing" : "") },
+    el("div", { class: "k" }, label),
+    el("div", { class: "v" }, value ?? "Missing"));
+}
+
+function showResult(data) {
+  const r = data.record;
+  const missing = new Set(r.missing_info.map((m) => m.field));
+
+  const t = r.travellers;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const travellers = t ? [
+    plural(t.adults, "adult", "adults"),
+    t.children ? plural(t.children, "child", "children") : null,
+    t.infants ? plural(t.infants, "infant", "infants") : null,
+  ].filter(Boolean).join(", ") : null;
+  const d = r.dates;
+  const dates = d.departure_date || d.return_date
+    ? `${d.departure_date ?? "?"} → ${d.return_date ?? "?"}` : null;
+  const budget = r.budget ? `${r.budget.amount.toLocaleString()} ${r.budget.currency}` : null;
+
+  const route = el("div", { class: "route" });
+  r.route.forEach((stop, i) => {
+    if (i) route.append(el("span", { class: "arrow" }, "→"));
+    route.append(el("span", { class: "stop" + (stop.iata_code ? "" : " unknown") }, stop.city, el("b", {}, stop.iata_code ?? "???")));
+  });
+
+  const header = el("div", { class: "panel" },
+    el("div", { class: "row" },
+      el("h2", {}, "Booking record"),
+      el("span", { class: "badge " + data.mode }, data.mode === "mock" ? "MOCK MODE" : "REAL MODE · " + data.provider)),
+    el("label", {}, "Route"), r.route.length ? route : el("div", { class: "field missing" }, "Missing"),
+    el("label", {}, "Details"),
+    el("div", { class: "grid" },
+      field("Travellers", travellers, missing.has("travellers")),
+      field("Dates", dates, missing.has("dates")),
+      field("Flexibility", d.flexibility, false),
+      field("Cabin", r.cabin_class?.replace("_", " "), missing.has("cabin_class")),
+      field("Budget", budget, missing.has("budget"))),
+    el("label", {}, "Special requests"),
+    r.special_requests.length ? el("ul", {}, ...r.special_requests.map((s) => el("li", {}, s))) : el("div", { class: "hint" }, "None"));
+
+  const missingPanel = el("div", { class: "panel" }, el("h2", {}, `Missing info (${r.missing_info.length})`),
+    r.missing_info.length
+      ? el("ul", { class: "missing-list" }, ...r.missing_info.map((m) => el("li", {}, el("span", { class: "f" }, m.field), ": ", m.question)))
+      : el("div", { class: "hint" }, "Nothing missing. Ready to quote."));
+
+  const copy = el("button", { class: "small" }, "Copy");
+  copy.addEventListener("click", () => { navigator.clipboard.writeText(data.reply_draft); copy.textContent = "Copied"; });
+  const replyPanel = el("div", { class: "panel" },
+    el("div", { class: "row" }, el("h2", {}, "Draft reply"), copy),
+    el("pre", { class: "reply" }, data.reply_draft));
+
+  const calls = el("div", { class: "panel" }, el("h2", {}, `Agent tool calls (${data.tool_calls.length})`),
+    ...data.tool_calls.map((c, i) => el("div", { class: "call" },
+      el("span", { class: "n" }, i + 1),
+      el("div", {}, el("code", {}, `${c.name}(${JSON.stringify(c.input)})`), el("div", { class: "hint" }, "→ " + summarise(c))))));
+
+  const raw = el("div", { class: "panel" }, el("details", {}, el("summary", {}, "Raw JSON response"), el("pre", {}, JSON.stringify(data, null, 2))));
+
+  $("results").replaceChildren(header, missingPanel, replyPanel, calls, raw);
+}
+
+function summarise(call) {
+  const r = call.result;
+  if (call.name === "lookup_airport") return r.found ? `${r.iata_code} · ${r.airport}` : r.message;
+  if (call.name === "flag_missing_info") return r.recorded ? `flagged "${r.field}"` : r.error;
+  return JSON.stringify(r);
+}
+
+loadOptions().catch((err) => showError("Could not load options: " + err));
+</script>
+</body>
+</html>

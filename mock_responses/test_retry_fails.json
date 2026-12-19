@@ -1,0 +1,52 @@
+{
+  "email_text": "TEST FIXTURE (retry fails): Two adults, Paris to Rome, 5 to 9 June 2027, economy, budget EUR 600.",
+  "turns": [
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "Sure! Here is the booking: travellers 2, Paris to Rome."
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 2
+            },
+            "route": [
+              {
+                "city": "Paris",
+                "iata_code": "CDG"
+              },
+              {
+                "city": "Rome",
+                "iata_code": "FCO"
+              },
+              {
+                "city": "Paris",
+                "iata_code": "CDG"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-06-09",
+              "return_date": "2027-06-05"
+            },
+            "cabin_class": "economy",
+            "budget": {
+              "amount": 600,
+              "currency": "EUR"
+            },
+            "special_requests": [],
+            "missing_info": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "sample_file": "samples/04_group_ski.txt",
+  "turns": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "Looking up Manchester and Geneva, and flagging the open questions."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_04_1",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Manchester"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_04_2",
+          "name": "lookup_airport",
+          "input": {
+            "city": "Geneva"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_04_f1",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "travellers",
+            "question": "Will there be 6 or 7 travellers? Please confirm the final number when you can."
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_04_f2",
+          "name": "flag_missing_info",
+          "input": {
+            "field": "budget",
+            "question": "Do you have a budget per person or for the whole group?"
+          }
+        }
+      ]
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "json": {
+            "travellers": {
+              "adults": 6,
+              "children": 0,
+              "infants": 0
+            },
+            "route": [
+              {
+                "city": "Manchester",
+                "iata_code": "MAN"
+              },
+              {
+                "city": "Geneva",
+                "iata_code": "GVA"
+              },
+              {
+                "city": "Manchester",
+                "iata_code": "MAN"
+              }
+            ],
+            "dates": {
+              "departure_date": "2027-01-15",
+              "return_date": "2027-01-22",
+              "flexibility": "exact"
+            },
+            "cabin_class": "economy",
+            "budget": null,
+            "special_requests": [
+              "Ski bags included for every traveller"
+            ],
+            "missing_info": [
+              {
+                "field": "travellers",
+                "question": "Will there be 6 or 7 travellers? Please confirm the final number when you can."
+              },
+              {
+                "field": "budget",
+                "question": "Do you have a budget per person or for the whole group?"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
